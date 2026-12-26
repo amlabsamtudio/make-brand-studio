@@ -180,7 +180,7 @@ describe('data', () => {
     expect(d.junk).toBeUndefined()
   })
   it('collects photo and music ids', () => {
-    const ids = collectIds(FIELDS, { ...defaultsFor('daily'), photos: ['p1', 'p2'], audio: 'm1' })
+    const ids = collectIds(FIELDS, { ...defaultsFor('daily'), bgImage: '', pieces: [], photos: ['p1', 'p2'], audio: 'm1' })
     expect([...ids].sort()).toEqual(['m1', 'p1', 'p2'])
   })
 })
@@ -271,5 +271,13 @@ describe('text on your own background', () => {
     expect(darkText({ ...d, bgText: 'Light text' }, A(0.9))).toBe(false)
     expect(darkText({ ...d, bgText: 'Dark text' }, A(0.1))).toBe(true)
     expect(darkText({ ...d, bgImage: '' }, A(0.9))).toBe(false)
+  })
+})
+
+describe('text style', () => {
+  it('defaults to the template style and shares the choice in designs', () => {
+    const d = defaultsFor('daily')
+    expect(d.textColor + d.titleFontName + d.textFontName).toBe('')
+    expect(DESIGN_KEYS).toEqual(expect.arrayContaining(['textColor', 'titleFontName', 'textFontName']))
   })
 })

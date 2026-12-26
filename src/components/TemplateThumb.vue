@@ -5,6 +5,7 @@
 import { ref, computed, onMounted, onBeforeUnmount, watch } from 'vue'
 import { makeTemplate, defaultsFor, timeline, settledTime } from '../studio/engine.js'
 import { brandDefaults } from '../studio/brandkit.js'
+import { ensureArt } from '../studio/art.js'
 import { provider } from '../lib/assets.js'
 import { fontsReady } from '../product/fonts.js'
 
@@ -89,6 +90,7 @@ const leave = () => {
 onMounted(async () => {
   await fontsReady()
   paint(still.value)
+  ensureArt(data.value).then(() => !raf && paint(still.value))
   io = new IntersectionObserver(([e]) => {
     visible = e.isIntersecting
     kick()
@@ -102,7 +104,10 @@ onBeforeUnmount(() => {
   io?.disconnect()
   ro?.disconnect()
 })
-watch(tpl, () => !raf && paint(still.value))
+watch(tpl, () => {
+  if (!raf) paint(still.value)
+  ensureArt(data.value).then(() => !raf && paint(still.value))
+})
 </script>
 
 <template>

@@ -8,6 +8,7 @@ import { FIELDS, makeTemplate, defaultsFor, normalizeData, collectIds, audioPlan
 import { ensureMusic, useMusicPreview, MUSIC_UPLOAD } from '../studio/music.js'
 import { useClock } from '../lib/useClock.js'
 import { resolveImageUrls } from '../lib/imageUrl.js'
+import { artFor, ensureArt, artIds } from '../studio/art.js'
 import { setAssetScope, hydrate, prune, exportAssets, importAssets, provider, getAsset, assetTick } from '../lib/assets.js'
 import { exportCaps, pickMethod, exportBlocker, renderVideo, recordVideo, renderStill, keepAwake } from '../lib/exporter.js'
 import { download, fileSlug, sizeStatus } from '../lib/files.js'
@@ -54,6 +55,12 @@ try {
     if (THEMES.some((t) => t.key === s.theme)) project.theme = s.theme
     if (FORMATS.some((f) => f.key === s.format)) project.format = s.format
     project.brand = normalizeData(brandDefaults(), s.brand)
+    // Work saved before the built-in art existed gets it too, unless the school added its own look.
+    if (!s.art)
+      for (const t of THEMES) {
+        const d = project.data[t.key]
+        if (!d.bgImage && !d.pieces.length) Object.assign(d, artFor(t.key))
+      }
     if (typeof s.sound === 'boolean') ui.sound = s.sound
   }
 } catch {
@@ -101,6 +108,9 @@ const methodText = computed(() => {
 })
 const musicNote = computed(() => (data.value.music === MUSIC_UPLOAD && !data.value.audio ? 'Choose a music file below, or pick a built-in track.' : ''))
 
+// Built-in art is fetched when a template that uses it is shown (also after reset or loading a file).
+watch(() => artIds(data.value).join(), () => ensureArt(data.value), { immediate: true })
+
 // Built-in tracks are generated the first time they are chosen.
 watch(() => data.value.music, (m) => ensureMusic(m), { immediate: true })
 watch([data, () => project.brand], () => clock.pause(), { deep: true })
@@ -115,7 +125,7 @@ watch(
     clearTimeout(saveTimer)
     saveTimer = setTimeout(() => {
       try {
-        localStorage.setItem(storeKey, JSON.stringify({ theme: project.theme, format: project.format, brand: project.brand, sound: ui.sound, data: project.data }))
+        localStorage.setItem(storeKey, JSON.stringify({ theme: project.theme, format: project.format, brand: project.brand, sound: ui.sound, data: project.data, art: 1 }))
       } catch {
         /* storage full or blocked: autosave is best effort */
       }
@@ -492,7 +502,7 @@ onMounted(async () => {
   Promise.all(FONT_LOADS.map((f) => document.fonts.load(f, 'AaஅஆÉé').catch(() => null))).finally(() => (fontsReady.value = true))
   const ids = collectIds(BRAND_FIELDS, project.brand)
   for (const t of THEMES) collectIds(FIELDS, project.data[t.key], ids)
-  await hydrate([...ids])
+  await hydrate([...ids].filter((id) => !id.startsWith('art:')))
   prune(ids)
 })
 onBeforeUnmount(() => {

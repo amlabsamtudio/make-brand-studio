@@ -116,3 +116,8 @@ body.studio-mode #app{height:100%}
   .app input[type=range]{touch-action:pan-y;min-height:32px}
 }
 .app button,.app .btn,.app summary,.app input[type=range]{-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+
+.app .swatches{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0}
+.app .swatches .sw{width:28px;height:28px;padding:0;border-radius:50%;border:1px solid rgba(0,0,0,.25);cursor:pointer}
+.app .swatches .sw-text{height:28px;padding:0 10px;border-radius:14px;font-size:12px;cursor:pointer}
+.app .swatches [aria-pressed="true"]{outline:2px solid var(--maroon);outline-offset:2px}

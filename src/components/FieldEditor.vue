@@ -2,6 +2,7 @@
 import { computed, ref } from 'vue'
 import { addFile, getAsset, assetTick } from '../lib/assets.js'
 import { addImageUrl } from '../lib/imageUrl.js'
+import { TEXT_COLORS } from '../studio/fontList.js'
 
 const props = defineProps({ field: { type: Object, required: true }, obj: { type: Object, required: true } })
 const emit = defineEmits(['notify', 'seek'])
@@ -31,6 +32,15 @@ async function pick(e) {
   } catch (err) {
     emit('notify', err.message || 'Could not add that file.', true)
   }
+}
+const showCustom = ref(false)
+const isCustom = computed(() => {
+  const v = props.obj[props.field.key]
+  return showCustom.value || (!!v && !TEXT_COLORS.some((c) => c[1] === v))
+})
+function setColor(v) {
+  showCustom.value = false
+  props.obj[props.field.key] = v
 }
 const link = ref('')
 const loading = ref(false)
@@ -126,6 +136,24 @@ const addItem = () => props.obj[props.field.key].push({ ...props.field.newItem }
       <label :for="id">{{ field.label }}</label>
       <select :id="id" v-model="obj[field.key]">
         <option v-for="o in field.options" :key="o" :value="o">{{ o }}</option>
+      </select>
+    </template>
+
+    <template v-else-if="field.type === 'swatches'">
+      <div class="lh">{{ field.label }}</div>
+      <div class="swatches">
+        <button type="button" class="sw-text" :aria-pressed="!isCustom && !obj[field.key]" @click="setColor('')">Auto</button>
+        <button v-for="[name, hex] in TEXT_COLORS" :key="hex" type="button" class="sw" :style="{ background: hex }" :title="name" :aria-label="name" :aria-pressed="!isCustom && obj[field.key] === hex" @click="setColor(hex)"></button>
+        <button type="button" class="sw-text" :aria-pressed="isCustom" @click="showCustom = true">Custom</button>
+      </div>
+      <input v-if="isCustom" type="color" aria-label="Custom text colour" :value="obj[field.key] || '#ffffff'" @input="obj[field.key] = $event.target.value">
+    </template>
+
+    <template v-else-if="field.type === 'font'">
+      <label :for="id">{{ field.label }}</label>
+      <select :id="id" v-model="obj[field.key]">
+        <option value="">Template default</option>
+        <option v-for="o in field.options" :key="o" :value="o" :style="{ fontFamily: o }">{{ o }}</option>
       </select>
     </template>
 

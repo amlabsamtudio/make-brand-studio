@@ -10,6 +10,8 @@ export const BRAND = {
   assetDb: 'make-brand-studio',
 }
 
+import { LIST_LOADS } from './studio/fontList.js'
+
 // Tamil is bundled (Noto Sans Tamil) so captions render the same on every device; other Indic
 // scripts use the system font when one exists.
 const INDIC = '"Noto Sans Tamil","Noto Sans Malayalam","Noto Sans Telugu","Noto Sans Kannada","Noto Sans Devanagari"'
@@ -25,6 +27,7 @@ export const FONTS = {
 
 // Canvas text only uses a web font once it has been loaded.
 export const FONT_LOADS = [
+  ...LIST_LOADS,
   '400 64px "Great Vibes"',
   '600 40px "Cinzel"',
   '700 40px "Cinzel"',

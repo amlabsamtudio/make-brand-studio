@@ -3,6 +3,8 @@ import { clamp, easeOut, easeBack, text, cover } from '../lib/draw.js'
 import { rgba, mix, lum } from './color.js'
 import { themeOf, paletteOf } from './themes.js'
 import { drawDecor } from './decor.js'
+import { artFor } from './art.js'
+import { TITLE_FONTS, TEXT_FONTS, fontInfo } from './fontList.js'
 import { drawIcon, activePlatforms } from './icons.js'
 import { formatOf } from './formats.js'
 import { logoOn, logoBox } from './brandkit.js'
@@ -42,7 +44,7 @@ export const PIECE_FIELDS = [
 ]
 
 // The template's look, as opposed to the day's content: what a shared template design carries.
-export const DESIGN_KEYS = ['bgImage', 'bgFit', 'bgDim', 'bgText', 'decor', 'emoji', 'emblemImage', 'pieces', 'photoStyle', 'music', 'audio', 'musicVol', 'musicStart', 'musicLoop', 'titleSec', 'photoSec', 'endSec']
+export const DESIGN_KEYS = ['bgImage', 'bgFit', 'bgDim', 'bgText', 'decor', 'emoji', 'emblemImage', 'pieces', 'textColor', 'titleFontName', 'textFontName', 'photoStyle', 'music', 'audio', 'musicVol', 'musicStart', 'musicLoop', 'titleSec', 'photoSec', 'endSec']
 
 export function defaultsFor(themeKey) {
   const th = themeOf(themeKey)
@@ -76,7 +78,11 @@ export function defaultsFor(themeKey) {
     bgText: 'Auto',
     emblemImage: '',
     pieces: [],
+    textColor: '',
+    titleFontName: '',
+    textFontName: '',
     ...th.text,
+    ...artFor(themeKey),
   }
 }
 
@@ -105,6 +111,9 @@ export const FIELDS = [
   { group: 'Background', key: 'bgText', label: 'Text colour on your background', type: 'select', options: BG_TEXT },
   { group: 'Background', key: 'decor', label: 'Theme animations (snow, diyas, confetti…)', type: 'checkbox' },
   { group: 'Background', key: 'emblemImage', label: 'Emblem picture in the centre of the title (optional)', type: 'image' },
+  { group: 'Text style', key: 'textColor', label: 'Text colour', type: 'swatches' },
+  { group: 'Text style', key: 'titleFontName', label: 'Title font', type: 'font', options: TITLE_FONTS },
+  { group: 'Text style', key: 'textFontName', label: 'Text font', type: 'font', options: TEXT_FONTS },
   { group: 'My pieces', key: 'pieces', label: 'Your own items on top of the template. Drag them on the preview; drag the corner dot to resize, the top dot to rotate.', type: 'list', itemLabel: 'Piece', newItem: newPiece(), noAdd: true, fields: PIECE_FIELDS },
   { group: 'Look & timing', key: 'titleSec', label: 'Title card (seconds)', type: 'number', min: 1.5, max: 10, step: 0.5 },
   { group: 'Look & timing', key: 'photoSec', label: 'Each photo (seconds)', type: 'number', min: 1, max: 10, step: 0.5 },
@@ -229,16 +238,20 @@ function lines(ctx, block, x, top, lh, opts) {
   block.lines.forEach((l, i) => text(ctx, l, x, top + i * lh + block.size * 0.8, { font: block.font, ...opts }))
 }
 
-const titleFont = (th) => (size) => {
-  const f = th.font
-  const weight = f === 'serif' ? 700 : 400
-  return `${weight} ${Math.round(f === 'script' ? size * 1.3 : size)}px ${FONTS[f] || FONTS.fun}`
+// The chosen text font for the frame being drawn (set in context()).
+let bodyFamily = FONTS.body
+const family = (name) => `"${name}", ${FONTS.body}`
+const scripty = (th, d) => (fontInfo(d.titleFontName) ? fontInfo(d.titleFontName).script : th.font === 'script')
+const titleFont = (th, d) => (size) => {
+  const chosen = fontInfo(d.titleFontName)
+  const weight = chosen ? chosen.weight : th.font === 'serif' ? 700 : 400
+  return `${weight} ${Math.round(scripty(th, d) ? size * 1.3 : size)}px ${chosen ? family(d.titleFontName) : FONTS[th.font] || FONTS.fun}`
 }
-const body = (w) => (s) => `${w} ${Math.round(s)}px ${FONTS.body}`
+const body = (w) => (s) => `${w} ${Math.round(s)}px ${bodyFamily}`
 
 function pill(ctx, str, cx, cy, size, bg, fg, alpha = 1) {
   if (!str) return 0
-  const font = `700 ${Math.round(size)}px ${FONTS.body}`
+  const font = `700 ${Math.round(size)}px ${bodyFamily}`
   ctx.save()
   ctx.font = font
   ctx.letterSpacing = size * 0.12 + 'px'
@@ -411,10 +424,10 @@ function titleScene(ctx, c) {
   const { W, P, th, d, brand, u, an, lt, t } = c
   const area = c.area
   const cx = W / 2
-  const tf = titleFont(th)
+  const tf = titleFont(th, d)
   const mw = c.safe.w - 40 * u
   const title = fit(ctx, d.title || th.label, tf, mw, 3, 118 * u, 44 * u)
-  const tlh = title.size * (th.font === 'script' ? 1.25 : 1.08)
+  const tlh = title.size * (scripty(th, d) ? 1.25 : 1.08)
   const sub = d.subtitle ? fit(ctx, d.subtitle, body(500), mw, 2, 44 * u, 26 * u) : null
   let r = 118 * u
   const mark = markOf(d, th, c.A)
@@ -479,7 +492,7 @@ function photoCard(ctx, c, seg, { img, caption, zoom, fx, style, total }) {
   const { W, P, th, d, u, an, safe } = c
   const cx = W / 2
   const top = c.area.top
-  const cap = caption ? fit(ctx, caption, style === 'Polaroid' ? (s) => `400 ${Math.round(s)}px ${FONTS.fun}` : body(600), safe.w - 60 * u, 2, 50 * u, 28 * u) : null
+  const cap = caption ? fit(ctx, caption, style === 'Polaroid' ? (s) => `400 ${Math.round(s)}px ${fontInfo(d.textFontName) ? bodyFamily : FONTS.fun}` : body(600), safe.w - 60 * u, 2, 50 * u, 28 * u) : null
   const dots = total > 1 && total <= 14
 
   if (style === 'Polaroid') {
@@ -558,8 +571,8 @@ function creditsScene(ctx, c) {
   const { W, P, th, d, u, an } = c
   const cx = W / 2
   const list = creditLines(d)
-  const head = fit(ctx, d.creditsTitle || 'Thank you', titleFont(th), c.safe.w - 40 * u, 2, 96 * u, 40 * u)
-  const hlh = head.size * (th.font === 'script' ? 1.25 : 1.08)
+  const head = fit(ctx, d.creditsTitle || 'Thank you', titleFont(th, d), c.safe.w - 40 * u, 2, 96 * u, 40 * u)
+  const hlh = head.size * (scripty(th, d) ? 1.25 : 1.08)
   const room = c.area.h - 300 * u - head.lines.length * hlh
   const size = Math.max(24 * u, Math.min(46 * u, room / Math.max(1, list.length) / 1.55))
   const blocks = list.map((l) => fit(ctx, l, body(500), c.safe.w - 60 * u, 2, size, size * 0.7))
@@ -597,8 +610,8 @@ function followScene(ctx, c) {
   const plats = activePlatforms(brand)
   // Instagram is listed like every other platform, first.
   const rows = plats.slice(0, 6)
-  const head = fit(ctx, d.followTitle || 'Follow us', titleFont(th), c.safe.w - 40 * u, 2, 88 * u, 40 * u)
-  const hlh = head.size * (th.font === 'script' ? 1.25 : 1.08)
+  const head = fit(ctx, d.followTitle || 'Follow us', titleFont(th, d), c.safe.w - 40 * u, 2, 88 * u, 40 * u)
+  const hlh = head.size * (scripty(th, d) ? 1.25 : 1.08)
   const showLogo = logoOn(brand, 'follow')
   const dims = logoDims(brand, A, 190 * u)
   const rowH = 74 * u
@@ -762,7 +775,8 @@ export const kindAt = (d, t) => segAt(timeline(d), t).kind
 
 function context(ctx, W, H, d, brand, A, th, fmt) {
   const safe = fmt.safe
-  return { ctx, W, H, d, brand: brand || {}, A, th, P: withTextTone(paletteOf(th, brand), d, A), safe, u: Math.min(1, safe.h / 1200) }
+  bodyFamily = fontInfo(d.textFontName) ? family(d.textFontName) : FONTS.body
+  return { ctx, W, H, d, brand: brand || {}, A, th, P: withTextColor(withTextTone(paletteOf(th, brand), d, A), d.textColor), safe, u: Math.min(1, safe.h / 1200) }
 }
 
 // Whether text on the user's own background should be dark. 'Auto' measures the picture (after darkening).
@@ -777,6 +791,11 @@ export function darkText(d, A) {
 function withTextTone(P, d, A) {
   if (!darkText(d, A)) return P
   return { ...P, ink: '#2a1d17', soft: '#5b4a3f', title: lum(P.title) > 0.35 ? mix(P.title, '#000000', 0.5) : P.title }
+}
+
+// A colour chosen by the school wins over the theme's text colours. Pills and ornaments keep the theme.
+function withTextColor(P, c) {
+  return /^#[0-9a-f]{6}$/i.test(c || '') ? { ...P, title: c, ink: c, soft: c, accent2: c } : P
 }
 
 // Draws one segment at local time lt. `still` draws the settled frame (no entrance animation).
@@ -837,9 +856,9 @@ export function drawCollage(ctx, W, H, d, brand, A, th, fmt) {
   const top = safe.y + logo.top
   const bottom = safe.y + safe.h - logo.bottom
   const cx = W / 2
-  const tf = titleFont(th)
+  const tf = titleFont(th, d)
   const title = fit(ctx, d.title || th.label, tf, safe.w - 40 * u, 2, 92 * u, 40 * u)
-  const tlh = title.size * (th.font === 'script' ? 1.25 : 1.08)
+  const tlh = title.size * (scripty(th, d) ? 1.25 : 1.08)
   let y = top + 10 * u
   if (d.kicker) {
     pill(ctx, String(d.kicker).toUpperCase(), cx, y + 30 * u, 24 * u, P.accent, P.on)
