@@ -1,0 +1,94 @@
+/* Make Brand design system: warm Indian craft.
+   Ivory paper, maroon ink, antique gold. One serif for display, one sans for everything else.
+   No gradients on text, no glass, no glow: depth comes from paper tones, hairlines and soft shadow. */
+:root{
+  --ivory:#FBF6EC; --paper:#FFFDF8; --sand:#F1E7D6; --sand-2:#E9DcC6;
+  --line:#E7DBC7; --line-2:#D9C9AF;
+  --ink:#2A1D17; --ink-2:#5C4B3F; --muted:#8A7867;
+  --maroon:#6E1E2B; --maroon-2:#561520; --maroon-tint:#F4E6E3;
+  --gold:#B8913F; --gold-2:#D8B56A; --gold-tint:#F6EDD9;
+  --ok:#3E6B37; --danger:#A3362A;
+  --serif:'Cormorant Garamond',Georgia,'Times New Roman',serif;
+  --ui:'Figtree',system-ui,-apple-system,'Segoe UI',sans-serif;
+  --r:12px;
+  --shadow:0 1px 2px rgba(42,29,23,.06),0 12px 32px -12px rgba(42,29,23,.18);
+}
+*{box-sizing:border-box;margin:0}
+html{-webkit-text-size-adjust:100%;scroll-padding-top:80px}
+body{background:var(--ivory);color:var(--ink);font:400 16px/1.6 var(--ui);-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+img,svg,canvas{display:block}
+a{color:inherit}
+::selection{background:var(--gold-tint);color:var(--maroon-2)}
+
+/* ---------- type ---------- */
+.display{font:500 clamp(42px,6.2vw,76px)/1.02 var(--serif);letter-spacing:-.6px;color:var(--ink)}
+.display em{font-style:italic;color:var(--maroon)}
+.h2{font:500 clamp(32px,4vw,48px)/1.08 var(--serif);letter-spacing:-.3px}
+.h2 em{font-style:italic;color:var(--maroon)}
+.h3{font:600 24px/1.2 var(--serif)}
+.eyebrow{display:inline-flex;align-items:center;gap:10px;font:600 12px/1 var(--ui);letter-spacing:1.6px;text-transform:uppercase;color:var(--gold)}
+.eyebrow::before{content:"";width:22px;height:1px;background:currentColor}
+.lede{font-size:clamp(17px,1.6vw,19px);line-height:1.65;color:var(--ink-2);max-width:34em}
+.muted{color:var(--muted)}
+.small{font-size:13.5px}
+
+/* ---------- layout ---------- */
+.wrap{width:min(1180px,100% - 48px);margin-inline:auto}
+.narrow{width:min(760px,100% - 48px);margin-inline:auto}
+.section{padding:clamp(72px,10vw,120px) 0}
+.section-head{display:grid;gap:14px;margin-bottom:48px;max-width:640px}
+.center{text-align:center;margin-inline:auto}
+.center .eyebrow::after{content:"";width:22px;height:1px;background:currentColor}
+
+/* ---------- controls ---------- */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:46px;padding:0 22px;border-radius:10px;font:600 15px var(--ui);text-decoration:none;cursor:pointer;border:1px solid var(--line-2);background:var(--paper);color:var(--ink);transition:background .15s,border-color .15s,transform .15s}
+.btn:hover{border-color:var(--ink-2)}
+.btn:active{transform:translateY(1px)}
+.btn.primary{background:var(--maroon);border-color:var(--maroon);color:#FBF6EC}
+.btn.primary:hover{background:var(--maroon-2);border-color:var(--maroon-2)}
+.btn.ghost{background:transparent;border-color:transparent}
+.btn.ghost:hover{background:var(--sand)}
+.btn.sm{min-height:38px;padding:0 16px;font-size:14px}
+.btn.block{width:100%}
+.btn:disabled{opacity:.55;cursor:default}
+.btn:focus-visible,.link:focus-visible,.fld input:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+.link{color:var(--maroon);font-weight:600;text-decoration:underline;text-decoration-color:rgba(110,30,43,.3);text-underline-offset:3px}
+.link:hover{text-decoration-color:var(--maroon)}
+.arrow{transition:transform .15s}
+.btn:hover .arrow{transform:translateX(3px)}
+
+.fld{display:grid;gap:6px;margin-bottom:16px}
+.fld label{font:600 13px var(--ui);color:var(--ink-2)}
+.fld input{width:100%;height:48px;padding:0 14px;border:1px solid var(--line-2);border-radius:10px;background:var(--paper);color:var(--ink);font:400 16px var(--ui);transition:border-color .15s,box-shadow .15s}
+.fld input:focus{outline:none;border-color:var(--gold);box-shadow:0 0 0 4px rgba(184,145,63,.16)}
+.fld .hint{font-size:12.5px;color:var(--muted)}
+.pw{position:relative}
+.pw button{position:absolute;right:6px;top:50%;transform:translateY(-50%);height:36px;padding:0 10px;border:0;background:transparent;color:var(--muted);font:600 12.5px var(--ui);cursor:pointer;border-radius:8px}
+.pw button:hover{color:var(--ink)}
+.alert{padding:12px 14px;border-radius:10px;font-size:14px;line-height:1.5;margin-bottom:16px}
+.alert.err{background:#F8E4DF;color:var(--danger)}
+.alert.ok{background:#EAF1E6;color:var(--ok)}
+.alert.info{background:var(--gold-tint);color:#6B4F17}
+
+.card{background:var(--paper);border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--shadow)}
+.chip{flex:none;white-space:nowrap;display:inline-flex;align-items:center;gap:6px;height:24px;padding:0 10px;border-radius:999px;font:600 11.5px var(--ui);letter-spacing:.3px;background:var(--sand);color:var(--ink-2)}
+.chip.maroon{background:var(--maroon-tint);color:var(--maroon)}
+.chip.gold{background:var(--gold-tint);color:#7A5A1A}
+
+/* A thin ornamental rule: hairline, a small lozenge, hairline. */
+.rule{display:flex;align-items:center;gap:12px;color:var(--gold)}
+.rule::before,.rule::after{content:"";flex:1;height:1px;background:var(--line-2)}
+.rule i{width:7px;height:7px;transform:rotate(45deg);border:1px solid currentColor}
+
+/* Kolam dot field used as a quiet texture on dark panels. */
+.kolam-bg{background-color:var(--maroon);background-image:radial-gradient(rgba(216,181,106,.28) 1.2px,transparent 1.4px),radial-gradient(rgba(216,181,106,.12) 1.2px,transparent 1.4px);background-size:28px 28px,28px 28px;background-position:0 0,14px 14px}
+
+.demo-bar{background:var(--gold-tint);color:#6B4F17;font-size:13px;text-align:center;padding:8px 16px;border-bottom:1px solid #EADDBF}
+.demo-bar b{font-weight:600}
+
+/* Phone frame around live template previews. */
+.phone{position:relative;border-radius:30px;padding:9px;background:#1E1612;box-shadow:0 2px 4px rgba(42,29,23,.2),0 40px 80px -24px rgba(42,29,23,.45)}
+.phone .thumb{border-radius:22px}
+.phone::after{content:"";position:absolute;top:16px;left:50%;width:52px;height:6px;margin-left:-26px;border-radius:4px;background:rgba(0,0,0,.45)}
+
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
