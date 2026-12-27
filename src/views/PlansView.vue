@@ -45,6 +45,7 @@ const current = computed(() => (entitlements.value.pro ? 'pro' : 'trial'))
         <header>
           <div class="ptop"><h3 class="h3">{{ p.name }}</h3><span v-if="p.key === current" class="chip maroon">Current</span></div>
           <div class="price"><b>{{ p.price || 'Talk to us' }}</b><span>{{ p.period }}</span></div>
+          <p v-if="p.alt">{{ p.alt }}</p>
         </header>
         <ul><li v-for="pt in p.points" :key="pt">{{ pt }}</li></ul>
         <template v-if="p.key === 'pro' && !entitlements.pro">

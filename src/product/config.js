@@ -28,8 +28,9 @@ export const PLANS = [
   {
     key: 'pro',
     name: 'Pro',
-    price: null,
-    period: 'per school, billed yearly',
+    price: '₹2,999',
+    period: 'per school, per year',
+    alt: 'Or ₹399 a month. Yearly saves 37%.',
     points: ['Every template: festivals, school events, national days', 'New templates as they are added', 'Export without a time limit', 'Help from our team by WhatsApp and email'],
   },
 ]

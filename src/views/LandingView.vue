@@ -208,6 +208,7 @@ const faqs = [
             <header>
               <h3 class="h3">{{ p.name }}</h3>
               <div class="price"><b>{{ p.price || 'Talk to us' }}</b><span>{{ p.period }}</span></div>
+              <p v-if="p.alt">{{ p.alt }}</p>
             </header>
             <ul>
               <li v-for="pt in p.points" :key="pt">{{ pt }}</li>
