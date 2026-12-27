@@ -1,8 +1,8 @@
 // Product settings in one place. Change these, not the views.
 
-// Length of the free trial. The database sets the real end date (supabase/schema.sql, 14 days):
+// Length of the free trial. The database sets the real end date (supabase/schema.sql, 3 days):
 // keep the two in step.
-export const TRIAL_DAYS = 14
+export const TRIAL_DAYS = 3
 
 // Templates a school can use during the trial. Everything else needs the Pro plan.
 export const TRIAL_TEMPLATES = ['daily', 'diwali', 'pongal', 'christmas', 'newyear']
