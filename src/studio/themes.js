@@ -11,6 +11,41 @@ const T = (o) => o
 
 export const THEMES = [
   T({
+    key: 'wrap-hero', label: 'Hero Origin', short: 'Hero Origin', emoji: '🦸', font: 'fun', titleColor: 'ink', decor: [], music: 'cheerful', wrapped: 'comic',
+    palette: { bg: '#13235b', bg2: '#13235b', accent: '#ffd23f', accent2: '#ff7a59', ink: '#ffffff', soft: '#d9d6e3', card: '#13235b', confetti: ['#ffd23f', '#ff7a59', '#ffffff'], curtain: '#13235b' },
+    settings: { titleSec: 3, photoSec: 2, endSec: 5, decor: false, showCredits: true, titleFontName: 'Bebas Neue' },
+    text: { kicker: 'Year Wrapped', title: 'Our Origin Story', subtitle: 'The moments that made it', captions: 'The beginning\nThe big battle\nTeam assembled\nThe victory', creditsTitle: 'By the numbers', credits: 'Missions completed: 48\nSidekicks: 12\nSuperpower: Never giving up' },
+  }),
+  T({
+    key: 'wrap-sound', label: 'Soundtrack Year', short: 'Soundtrack Year', emoji: '🎧', font: 'fun', titleColor: 'ink', decor: [], music: 'cheerful', wrapped: 'sound',
+    palette: { bg: '#2a0f4a', bg2: '#2a0f4a', accent: '#ff6f91', accent2: '#ffc75f', ink: '#ffffff', soft: '#d9d6e3', card: '#2a0f4a', confetti: ['#ff6f91', '#ffc75f', '#ffffff'], curtain: '#2a0f4a' },
+    settings: { titleSec: 3, photoSec: 2, endSec: 5, decor: false, showCredits: true, titleFontName: 'Montserrat' },
+    text: { kicker: 'Year Wrapped', title: 'My Year Soundtrack', subtitle: 'The moments that made it', captions: 'Opening track\nOn repeat\nGuilty pleasure\nClosing song', creditsTitle: 'By the numbers', credits: 'Top mood: Joyful\nAnthem of the year: Keep Going\nDays celebrated: 365' },
+  }),
+  T({
+    key: 'wrap-ticket', label: 'Box Office Year', short: 'Box Office Year', emoji: '🎟️', font: 'fun', titleColor: 'ink', decor: [], music: 'cheerful', wrapped: 'ticket',
+    palette: { bg: '#0f3d3e', bg2: '#0f3d3e', accent: '#e2b857', accent2: '#f4ead5', ink: '#ffffff', soft: '#d9d6e3', card: '#0f3d3e', confetti: ['#e2b857', '#f4ead5', '#ffffff'], curtain: '#0f3d3e' },
+    settings: { titleSec: 3, photoSec: 2, endSec: 5, decor: false, showCredits: true, titleFontName: 'Oswald' },
+    text: { kicker: 'Year Wrapped', title: 'Now Showing 2026', subtitle: 'The moments that made it', captions: 'Act one\nThe plot twist\nInterval\nGrand finale', creditsTitle: 'By the numbers', credits: 'Shows attended: 24\nBest scene: Annual celebration\nRating: 5 stars' },
+  }),
+  T({
+    key: 'wrap-creator', label: 'Creator Year', short: 'Creator Year', emoji: '📹', font: 'fun', titleColor: 'ink', decor: [], music: 'cheerful', wrapped: 'creator',
+    palette: { bg: '#141a33', bg2: '#141a33', accent: '#ff9f1c', accent2: '#2ec4b6', ink: '#ffffff', soft: '#d9d6e3', card: '#141a33', confetti: ['#ff9f1c', '#2ec4b6', '#ffffff'], curtain: '#141a33' },
+    settings: { titleSec: 3, photoSec: 2, endSec: 5, decor: false, showCredits: true, titleFontName: 'Poppins' },
+    text: { kicker: 'Year Wrapped', title: 'My Creator Year', subtitle: 'The moments that made it', captions: 'First upload\nBehind the scenes\nFan favourite\nBest moment', creditsTitle: 'By the numbers', credits: 'Videos made: 96\nNew followers: 2,400\nBest month: December' },
+  }),
+  T({
+    key: 'wrap-chess', label: 'Chess Year', short: 'Chess Year', emoji: '♟️', font: 'fun', titleColor: 'ink', decor: [], music: 'cheerful', wrapped: 'chess',
+    palette: { bg: '#171412', bg2: '#171412', accent: '#c9a96a', accent2: '#f1e6cf', ink: '#ffffff', soft: '#d9d6e3', card: '#171412', confetti: ['#c9a96a', '#f1e6cf', '#ffffff'], curtain: '#171412' },
+    settings: { titleSec: 3, photoSec: 2, endSec: 5, decor: false, showCredits: true, titleFontName: 'Cinzel' },
+    text: { kicker: 'Year Wrapped', title: 'Your Move 2026', subtitle: 'The moments that made it', captions: 'The opening\nBold sacrifice\nEndgame\nCheckmate', creditsTitle: 'By the numbers', credits: 'Games played: 120\nBrilliant moves: 14\nFavourite opening: Fresh starts' },
+  }),
+  T({
+    key: 'recap', label: 'Year Recap', short: 'Recap', emoji: '🎬', font: 'fun', titleColor: 'ink', decor: [], music: 'cheerful', palette: 'brand', recap: true,
+    settings: { titleSec: 6, photoSec: 1, rollSec: 35, blackSec: 2, outro: 'We will return in 2027', showFollow: false, showCredits: false, decor: false, titleFontName: 'Bebas Neue', textFontName: 'Poppins' },
+    text: { kicker: 'Year in Review', title: '2026 Recap', subtitle: 'The final chapter', captions: '', creditsTitle: 'Thank you', credits: '# 2026\nTHE YEAR IN REVIEW\n---\nDirected by: Our Principal\nProduced by: Our Management\nWritten by: The Moments We Lived\nCinematography by: School Media Club\nMusic by: The Soundtrack of 2026\n---\nCAST\nOur Students\nOur Teachers\nOur Parents\n---\nLocation: Our School Campus\nVisual Effects: Moments in Time\n---\nSPECIAL THANKS\nTo the people who made it happen\nTo the moments that became memories\n---\nOne year.\nCountless moments.\nEndless memories.\n---\nTHE END\n© 2026 · A year to remember' },
+  }),
+  T({
     key: 'daily', label: 'Daily Activities', short: 'Daily', emoji: '📚', font: 'fun', titleColor: 'ink', decor: ['shapes'], music: 'cheerful', palette: 'brand',
     text: { kicker: 'Daily Diary', title: 'A Day of Learning', subtitle: 'Highlights from our classrooms today', captions: 'Morning assembly\nArt and craft hour\nScience lab fun\nStory time in the library', creditsTitle: 'Thank you', credits: 'Class teachers of Grade 3\nPhotos: School Media Club' },
   }),

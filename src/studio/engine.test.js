@@ -116,7 +116,7 @@ describe('drawing', () => {
     expect(all).toContain('Merry')
     expect(all).toContain('Carol singing')
     expect(all).toContain('Organised by the Cultural Committee')
-    expect(all).toContain('@sunriseschool')
+    expect(all).toContain('@sunrisestudio')
   })
 })
 
@@ -279,5 +279,14 @@ describe('text style', () => {
     const d = defaultsFor('daily')
     expect(d.textColor + d.titleFontName + d.textFontName).toBe('')
     expect(DESIGN_KEYS).toEqual(expect.arrayContaining(['textColor', 'titleFontName', 'textFontName']))
+  })
+})
+
+describe('year recap ending', () => {
+  it('holds the roll, then black, then the closing message', () => {
+    const tl = timeline({ ...defaultsFor('recap'), photos: ['a'] })
+    expect(tl.segs.map((s) => s.kind).slice(-2)).toEqual(['black', 'outro'])
+    expect(tl.segs.filter((s) => s.kind === 'photo')).toHaveLength(35)
+    expect(tl.total).toBe(6 + 35 + 2 + 3)
   })
 })

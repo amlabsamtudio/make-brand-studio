@@ -10,7 +10,7 @@ const busy = ref('')
 
 async function saveProfile() {
   msg.err = msg.profile = ''
-  if (!profile.school.trim()) return (msg.err = 'The school name cannot be empty.')
+  if (!profile.school.trim()) return (msg.err = 'The name cannot be empty.')
   busy.value = 'profile'
   try {
     await backend.updateProfile({ name: profile.name.trim() })
@@ -48,9 +48,9 @@ async function savePw() {
     <div v-if="msg.err" class="alert err" role="alert">{{ msg.err }}</div>
 
     <section class="card block">
-      <div class="bh"><h2 class="h3">Profile</h2><p class="muted small">The school name appears on your workspace. Your brand kit in the studio controls what appears in videos.</p></div>
+      <div class="bh"><h2 class="h3">Profile</h2><p class="muted small">This name appears on your workspace. Your brand kit in the studio controls what appears in videos.</p></div>
       <form @submit.prevent="saveProfile">
-        <div class="fld"><label for="school">School or organisation</label><input id="school" v-model="profile.school" type="text" autocomplete="organization"></div>
+        <div class="fld"><label for="school">Name, business or school</label><input id="school" v-model="profile.school" type="text" autocomplete="organization"></div>
         <div class="fld"><label for="name">Your name</label><input id="name" v-model="profile.name" type="text" autocomplete="name"></div>
         <div class="fld"><label for="email">Email</label><input id="email" :value="session.user?.email" type="email" disabled></div>
         <div class="row"><button class="btn primary sm" :disabled="busy === 'profile'">Save changes</button><span v-if="msg.profile" class="ok">{{ msg.profile }}</span></div>

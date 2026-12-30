@@ -22,7 +22,7 @@ watch(() => props.mode, () => {
 })
 
 const copy = computed(() => ({
-  login: { title: 'Welcome back', sub: 'Log in to your school workspace.', cta: 'Log in' },
+  login: { title: 'Welcome back', sub: 'Log in to your workspace.', cta: 'Log in' },
   register: { title: 'Start your free trial', sub: `${TRIAL_DAYS} days, five templates, every export format. No card needed.`, cta: 'Create account' },
   forgot: { title: 'Reset your password', sub: 'Enter the email you signed up with and we will send you a link.', cta: 'Send reset link' },
   reset: { title: 'Choose a new password', sub: 'At least 8 characters.', cta: 'Save password' },
@@ -30,7 +30,7 @@ const copy = computed(() => ({
 
 const emailOk = computed(() => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(form.email.trim()))
 function check() {
-  if (props.mode === 'register' && !form.school.trim()) return 'Enter your school or organisation name.'
+  if (props.mode === 'register' && !form.school.trim()) return 'Enter your name, business or school.'
   if (props.mode === 'register' && !form.name.trim()) return 'Enter your name.'
   if (props.mode !== 'reset' && !emailOk.value) return 'Enter a valid email address.'
   if (props.mode !== 'forgot' && form.password.length < (props.mode === 'login' ? 1 : 8)) return props.mode === 'login' ? 'Enter your password.' : 'Use a password of at least 8 characters.'
@@ -90,7 +90,7 @@ async function google() {
         <div class="phone"><TemplateThumb theme="pongal" live /></div>
       </div>
       <blockquote class="side-note">
-        <p>From the morning assembly to the annual day, in your school's own colours.</p>
+        <p>From shop offers to annual days, in your own colours.</p>
       </blockquote>
     </aside>
 
@@ -125,8 +125,8 @@ async function google() {
 
           <template v-if="mode === 'register'">
             <div class="fld">
-              <label for="school">School or organisation</label>
-              <input id="school" v-model="form.school" type="text" autocomplete="organization" placeholder="Sunrise Public School">
+              <label for="school">Name, business or school</label>
+              <input id="school" v-model="form.school" type="text" autocomplete="organization" placeholder="Sunrise Studio">
             </div>
             <div class="fld">
               <label for="name">Your name</label>
@@ -135,7 +135,7 @@ async function google() {
           </template>
           <div v-if="mode !== 'reset'" class="fld">
             <label for="email">Email</label>
-            <input id="email" v-model="form.email" type="email" autocomplete="email" inputmode="email" placeholder="you@school.edu.in">
+            <input id="email" v-model="form.email" type="email" autocomplete="email" inputmode="email" placeholder="you@example.com">
           </div>
           <div v-if="mode !== 'forgot'" class="fld">
             <div class="label-row">
@@ -151,7 +151,7 @@ async function google() {
 
           <button class="btn primary block" type="submit" :disabled="busy">{{ busy ? 'Please wait…' : copy.cta }}</button>
 
-          <p v-if="mode === 'register'" class="fine">By creating an account you agree to use only photos and media your school has permission to publish.</p>
+          <p v-if="mode === 'register'" class="fine">By creating an account you agree to use only photos and media you have permission to publish.</p>
           <p v-if="mode === 'forgot'" class="fine"><RouterLink to="/login" class="link">Back to log in</RouterLink></p>
         </form>
       </div>

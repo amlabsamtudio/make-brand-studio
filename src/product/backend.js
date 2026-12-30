@@ -68,7 +68,7 @@ function supabaseBackend() {
       if (error) throw new Error(friendly(error))
       if (!data) {
         // The signup trigger normally creates it; this covers accounts made before the trigger existed.
-        const ins = await sb.from('workspaces').insert({ owner: u.id, name: u.school || 'My school' }).select('*').single()
+        const ins = await sb.from('workspaces').insert({ owner: u.id, name: u.school || 'My workspace' }).select('*').single()
         if (ins.error) throw new Error(friendly(ins.error))
         data = ins.data
       }
@@ -165,7 +165,7 @@ function demoBackend() {
       const all = read(K_WS, {})
       if (!all[u.id]) {
         const ends = new Date(Date.now() + 14 * 864e5).toISOString()
-        all[u.id] = { id: 'ws-' + u.id, owner: u.id, name: u.school || 'My school', plan: 'trial', trial_ends_at: ends, created_at: new Date().toISOString() }
+        all[u.id] = { id: 'ws-' + u.id, owner: u.id, name: u.school || 'My workspace', plan: 'trial', trial_ends_at: ends, created_at: new Date().toISOString() }
         write(K_WS, all)
       }
       return all[u.id]

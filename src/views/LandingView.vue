@@ -59,9 +59,9 @@ const faqs = [
     <section class="hero">
       <div class="wrap hero-in">
         <div class="hero-copy">
-          <span class="eyebrow">For schools and institutions</span>
-          <h1 class="display">Every school day,<br><em>beautifully</em> told.</h1>
-          <p class="lede">Turn the morning assembly, the sports meet and the Pongal celebration into Instagram Reels and posts in your school's own colours. Add photos, press export, post.</p>
+          <span class="eyebrow">For schools, brands, businesses and individuals</span>
+          <h1 class="display">Every big moment,<br><em>beautifully</em> told.</h1>
+          <p class="lede">Turn school events, shop offers, festival greetings and family milestones into Instagram Reels and posts in your own colours. Add photos, press export, post.</p>
           <div class="hero-cta">
             <RouterLink to="/register" class="btn primary">Start your {{ TRIAL_DAYS }}-day trial <span class="arrow" aria-hidden="true">→</span></RouterLink>
             <a href="#templates" class="btn">See the templates</a>
@@ -87,7 +87,7 @@ const faqs = [
       <div class="wrap">
         <div class="section-head">
           <span class="eyebrow">The template library</span>
-          <h2 class="h2">An occasion for <em>every</em> week of the school year.</h2>
+          <h2 class="h2">An occasion for <em>every</em> week of the year.</h2>
           <p class="lede">{{ THEMES.length }} templates, from daily updates to Diwali, Republic Day and the annual day. Each one has a title, your photos, end credits and a follow-us card, all in your brand.</p>
         </div>
         <div class="filters" role="tablist" aria-label="Filter templates">
@@ -116,7 +116,7 @@ const faqs = [
           <li>
             <span class="num">i</span>
             <h3 class="h3">Set up your brand kit, once</h3>
-            <p>Your logo, school colours and social handles. Choose where the logo sits: every slide, the title only, or nowhere.</p>
+            <p>Your logo, brand colours and social handles. Choose where the logo sits: every slide, the title only, or nowhere.</p>
           </li>
           <li>
             <span class="num">ii</span>
@@ -185,7 +185,7 @@ const faqs = [
           <div class="feature-copy">
             <span class="eyebrow">Made your own</span>
             <h2 class="h2">Your festival art, your decorations.</h2>
-            <p class="lede">Replace any background with your own artwork. Place diyas, kolam, stars or your school mascot on the frame, drag them into place, make them float or twinkle. Share the finished design with every branch.</p>
+            <p class="lede">Replace any background with your own artwork. Place diyas, kolam, stars or your mascot on the frame, drag them into place, make them float or twinkle. Share the finished design with every branch.</p>
           </div>
           <div class="feature-art sizes">
             <div class="sz"><TemplateThumb theme="christmas" format="square" /><span>1:1</span></div>
@@ -237,7 +237,7 @@ const faqs = [
     <!-- Closing -->
     <section class="closing kolam-bg">
       <div class="wrap closing-in">
-        <h2 class="h2">Give your school's best days<br>the audience they deserve.</h2>
+        <h2 class="h2">Give your best days<br>the audience they deserve.</h2>
         <RouterLink to="/register" class="btn closing-btn">Start your free trial <span class="arrow" aria-hidden="true">→</span></RouterLink>
       </div>
     </section>
@@ -245,7 +245,7 @@ const faqs = [
     <footer class="foot">
       <div class="wrap foot-in">
         <Wordmark small />
-        <p class="small muted">Reels, Shorts and posts for schools.</p>
+        <p class="small muted">Reels, Shorts and posts for schools, businesses and people.</p>
         <nav class="small" aria-label="Footer">
           <RouterLink to="/login">Log in</RouterLink>
           <RouterLink to="/register">Start free trial</RouterLink>

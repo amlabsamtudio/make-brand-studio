@@ -8,15 +8,15 @@ export const PARTS = ['title', 'photo', 'credits', 'follow']
 export const brandDefaults = () => ({
   // Not edited in the brand kit: the studio fills it from the workspace name. Used for file names
   // and the initials badge shown until a logo is uploaded.
-  name: 'Sunrise Public School',
+  name: 'Sunrise Studio',
   logo: '',
   primary: '#1e3a8a',
   accent: '#f59e0b',
-  instagram: 'sunriseschool',
+  instagram: 'sunrisestudio',
   youtube: '',
   facebook: '',
   whatsapp: '',
-  website: 'www.sunriseschool.in',
+  website: 'www.sunrisestudio.in',
   phone: '',
   logoShow: 'Every slide',
   logoOnTitle: true,

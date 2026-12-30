@@ -20,7 +20,7 @@ const saved = (() => {
   }
 })()
 // Logos live in this browser's media store, which the dashboard does not load: thumbnails show initials.
-const brand = computed(() => (saved?.brand ? { ...saved.brand, logo: '' } : { name: session.workspace?.name || 'Your school' }))
+const brand = computed(() => (saved?.brand ? { ...saved.brand, logo: '' } : { name: session.workspace?.name || 'Your brand' }))
 const last = saved && THEMES.some((t) => t.key === saved.theme) && entitlements.value.canUse(saved.theme) ? saved.theme : null
 const lastFormat = saved ? FORMATS.find((f) => f.key === saved.format) : null
 
@@ -58,7 +58,7 @@ function dismiss() {
     <section v-if="welcome" class="welcome card">
       <div>
         <h2 class="h3">Welcome to Make Brand</h2>
-        <p>Start with the <b>Brand kit</b> in the studio: add your logo, school colours and Instagram handle. Every template picks them up automatically. Then choose an occasion and add your photos.</p>
+        <p>Start with the <b>Brand kit</b> in the studio: add your logo, brand colours and Instagram handle. Every template picks them up automatically. Then choose an occasion and add your photos.</p>
       </div>
       <div class="welcome-actions">
         <RouterLink :to="{ name: 'studio', params: { theme: 'daily' } }" class="btn primary sm">Set up brand kit</RouterLink>

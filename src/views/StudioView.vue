@@ -91,7 +91,8 @@ const groupsOf = (fields) => {
   }
   return out
 }
-const groups = groupsOf(FIELDS)
+// Fields marked `recap` appear only on the Year Recap template.
+const groups = computed(() => groupsOf(FIELDS.filter((f) => !f.recap || THEMES.find((t) => t.key === project.theme)?.recap)))
 // Template buttons show the theme's own colours instead of an emoji.
 const swatch = (key) => {
   const P = paletteOf(themeOf(key), project.brand)
@@ -580,7 +581,7 @@ onBeforeUnmount(() => {
 
         <details>
           <summary>Share template design</summary>
-          <p class="help">Exports only the look of this template: background, pieces, emblem, photo style, music and timing. Give the file to a school as a ready template; when they load it (Load project), their own text and photos stay.</p>
+          <p class="help">Exports only the look of this template: background, pieces, emblem, photo style, music and timing. Give the file to a client or branch as a ready template; when they load it (Load project), their own text and photos stay.</p>
           <div class="btnrow"><button @click="exportDesign">Export this design</button></div>
         </details>
 

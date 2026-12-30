@@ -4,6 +4,8 @@ import { rgba, mix, lum } from './color.js'
 import { themeOf, paletteOf } from './themes.js'
 import { drawDecor } from './decor.js'
 import { artFor } from './art.js'
+import { wrappedScene } from './wrapped.js'
+import { recapScene, outroScene } from './recap.js'
 import { TITLE_FONTS, TEXT_FONTS, fontInfo } from './fontList.js'
 import { drawIcon, activePlatforms } from './icons.js'
 import { formatOf } from './formats.js'
@@ -79,10 +81,14 @@ export function defaultsFor(themeKey) {
     emblemImage: '',
     pieces: [],
     textColor: '',
+    rollSec: 0,
+    blackSec: 0,
+    outro: '',
     titleFontName: '',
     textFontName: '',
     ...th.text,
     ...artFor(themeKey),
+    ...th.settings,
   }
 }
 
@@ -114,9 +120,13 @@ export const FIELDS = [
   { group: 'Text style', key: 'textColor', label: 'Text colour', type: 'swatches' },
   { group: 'Text style', key: 'titleFontName', label: 'Title font', type: 'font', options: TITLE_FONTS },
   { group: 'Text style', key: 'textFontName', label: 'Text font', type: 'font', options: TEXT_FONTS },
+  { group: 'Scrolling credits', key: 'credits', label: 'One line each. "# Heading", "Role: Name", or --- for a divider', type: 'textarea', recap: true },
+  { group: 'Scrolling credits', key: 'rollSec', label: 'Scroll time (seconds): higher is slower', type: 'number', min: 10, max: 90, step: 5, recap: true },
+  { group: 'Ending', key: 'blackSec', label: 'Black screen (seconds)', type: 'number', min: 0, max: 5, step: 0.5, recap: true },
+  { group: 'Ending', key: 'outro', label: 'Closing message', type: 'textarea', recap: true },
   { group: 'My pieces', key: 'pieces', label: 'Your own items on top of the template. Drag them on the preview; drag the corner dot to resize, the top dot to rotate.', type: 'list', itemLabel: 'Piece', newItem: newPiece(), noAdd: true, fields: PIECE_FIELDS },
   { group: 'Look & timing', key: 'titleSec', label: 'Title card (seconds)', type: 'number', min: 1.5, max: 10, step: 0.5 },
-  { group: 'Look & timing', key: 'photoSec', label: 'Each photo (seconds)', type: 'number', min: 1, max: 10, step: 0.5 },
+  { group: 'Look & timing', key: 'photoSec', label: 'Each photo (seconds)', type: 'number', min: 0.5, max: 10, step: 0.5 },
   { group: 'Look & timing', key: 'endSec', label: 'Credits and Follow us (seconds each)', type: 'number', min: 1.5, max: 10, step: 0.5 },
 ]
 
@@ -174,8 +184,13 @@ export function timeline(d) {
   }
   push('title', num(d.titleSec, 3, 1.5, 10))
   const n = Math.max(1, photosOf(d).length) // with no photos, one placeholder slide shows the layout
-  for (let i = 0; i < n; i++) push('photo', num(d.photoSec, 2.5, 1, 10), i)
+  const each = num(d.photoSec, 2.5, 0.5, 10)
+  // With scrolling credits, photos repeat until the roll has had time to be read.
+  const slides = d.rollSec ? Math.max(n, Math.ceil(num(d.rollSec, 35, 10, 90) / each)) : n
+  for (let i = 0; i < slides; i++) push('photo', each, i)
   if (d.showCredits && creditLines(d).length) push('credits', num(d.endSec, 3, 1.5, 10))
+  if (d.blackSec > 0) push('black', num(d.blackSec, 2, 0.5, 5))
+  if (String(d.outro || '').trim()) push('outro', 3)
   if (d.showFollow) push('follow', num(d.endSec, 3, 1.5, 10))
   return { segs, total: t }
 }
@@ -805,6 +820,20 @@ function drawSegment(ctx, c, seg, lt, t, still) {
   c.lt = lt
   c.still = still
   c.an = (start, dur) => (still ? 1 : easeOut(clamp((lt - start) / dur)))
+  if (seg.kind === 'black' || seg.kind === 'outro') {
+    outroScene(ctx, c, seg, titleFont(th, d))
+    return
+  }
+  if (th.wrapped && seg.kind !== 'follow') {
+    wrappedScene(ctx, c, seg, th.wrapped, photosOf(d), captionsOf(d), titleFont(th, d), bodyFamily)
+    cornerLogo(ctx, c.brand, c.A, P, c.safe, seg.kind, c.u, 1)
+    return
+  }
+  if (th.recap && (seg.kind === 'title' || seg.kind === 'photo')) {
+    recapScene(ctx, c, seg, photosOf(d), titleFont(th, d), bodyFamily)
+    cornerLogo(ctx, c.brand, c.A, P, c.safe, seg.kind, c.u, 1)
+    return
+  }
   background(ctx, W, H, P, d, c.A)
   if (d.decor) drawDecor(ctx, th.decor, 'back', t, W, H, P)
   const partAlpha = still ? 1 : Math.min(seg.start === 0 ? 1 : easeOut(clamp(lt / FADE)), seg === c.tl.segs[c.tl.segs.length - 1] ? 1 : clamp((seg.dur - lt) / FADE))

@@ -5,7 +5,7 @@ const sections = [
   {
     id: 'logo',
     title: 'Your logo',
-    lead: 'Use your school’s original logo file, never a redrawn or AI-made version.',
+    lead: 'Use your original logo file, never a redrawn or AI-made version.',
     specs: [
       ['File', 'PNG with a transparent background. SVG works if your browser shows it.'],
       ['Size', 'At least 600 px on the longest side; 1000 px is ideal.'],

@@ -10,8 +10,8 @@ const wanted = computed(() => (THEMES.some((t) => t.key === route.query.want) ? 
 const ends = computed(() => (session.workspace?.trial_ends_at ? new Date(session.workspace.trial_ends_at).toLocaleDateString(undefined, { day: 'numeric', month: 'long', year: 'numeric' }) : ''))
 const mail = computed(() => {
   if (!CONTACT_EMAIL) return ''
-  const subject = `Make Brand Pro for ${session.workspace?.name || 'our school'}`
-  const body = `Hello,\n\nWe would like to move ${session.workspace?.name || 'our school'} to Make Brand Pro.\n\nAccount email: ${session.user?.email || ''}\n`
+  const subject = `Make Brand Pro for ${session.workspace?.name || 'our team'}`
+  const body = `Hello,\n\nWe would like to move ${session.workspace?.name || 'our team'} to Make Brand Pro.\n\nAccount email: ${session.user?.email || ''}\n`
   return `mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`
 })
 const current = computed(() => (entitlements.value.pro ? 'pro' : 'trial'))
@@ -54,7 +54,7 @@ const current = computed(() => (entitlements.value.pro ? 'pro' : 'trial'))
         </template>
       </article>
     </div>
-    <p class="small muted foot">Pro is switched on by our team once your school confirms. Your work carries over.</p>
+    <p class="small muted foot">Pro is switched on by our team once you confirm. Your work carries over.</p>
   </main>
 </template>
 
