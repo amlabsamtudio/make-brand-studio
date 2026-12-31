@@ -19,7 +19,7 @@ Without keys the app runs in **demo mode**: accounts live in the browser's local
 4. Copy `.env.example` to `.env.local` and fill in `VITE_SUPABASE_URL`, `VITE_SUPABASE_ANON_KEY` (Project Settings → API) and `VITE_CONTACT_EMAIL`.
 5. Optional: enable Google under Authentication → Providers, then set `VITE_AUTH_GOOGLE=1`.
 
-New accounts get a 14-day trial with the templates in `TRIAL_TEMPLATES` (`src/product/config.js`). To upgrade a school, run in the SQL Editor:
+New accounts get a 1-day trial with every template. To upgrade a school, run in the SQL Editor:
 `update public.workspaces set plan = 'pro' where name = 'School name';`
 
 Template locks and the export block are enforced in the browser only. They guide honest users; a technical user could bypass them. Server-side enforcement needs rendering or licence checks on a server.

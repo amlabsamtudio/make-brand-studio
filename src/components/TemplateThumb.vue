@@ -21,7 +21,7 @@ const props = defineProps({
 
 const box = ref(null)
 const cv = ref(null)
-const tpl = computed(() => makeTemplate(props.theme, props.format, { ...brandDefaults(), ...(props.brand || {}) }))
+const tpl = computed(() => makeTemplate(props.theme, props.format, { ...brandDefaults(), ...(props.brand || {}), ...(props.brand?.logo ? {} : { hideLogo: true }) }))
 const data = computed(() => defaultsFor(props.theme))
 // The parts worth looping: title, end credits, follow us.
 const parts = computed(() => timeline(data.value).segs.filter((s) => s.kind !== 'photo'))

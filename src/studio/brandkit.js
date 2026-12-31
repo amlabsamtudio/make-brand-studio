@@ -10,6 +10,7 @@ export const brandDefaults = () => ({
   // and the initials badge shown until a logo is uploaded.
   name: 'Sunrise Studio',
   logo: '',
+  hideLogo: false,
   primary: '#1e3a8a',
   accent: '#f59e0b',
   instagram: 'sunrisestudio',
@@ -32,6 +33,7 @@ export const brandDefaults = () => ({
 
 export const BRAND_FIELDS = [
   { group: 'Brand kit', key: 'logo', label: 'Logo (PNG with transparent background works best)', type: 'image' },
+  { group: 'Brand kit', key: 'hideLogo', label: 'Hide the logo on all slides', type: 'checkbox' },
   { group: 'Brand kit', key: 'primary', label: 'Brand colour', type: 'color' },
   { group: 'Brand kit', key: 'accent', label: 'Accent colour', type: 'color' },
   { group: 'Social & contact', key: 'instagram', label: 'Instagram handle (without @)', type: 'text' },
@@ -54,6 +56,7 @@ export const BRAND_FIELDS = [
 
 // Whether the logo appears on a part ('title' | 'photo' | 'credits' | 'follow').
 export function logoOn(brand, part) {
+  if (brand?.hideLogo) return false
   switch (brand?.logoShow) {
     case 'Nowhere':
       return false

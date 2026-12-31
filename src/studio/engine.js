@@ -825,8 +825,7 @@ function drawSegment(ctx, c, seg, lt, t, still) {
     return
   }
   if (th.wrapped && seg.kind !== 'follow') {
-    wrappedScene(ctx, c, seg, th.wrapped, photosOf(d), captionsOf(d), titleFont(th, d), bodyFamily)
-    cornerLogo(ctx, c.brand, c.A, P, c.safe, seg.kind, c.u, 1)
+    wrappedScene(ctx, c, seg, th.wrapped, photosOf(d), captionsOf(d), titleFont(th, d), bodyFamily, () => cornerLogo(ctx, c.brand, c.A, P, c.safe, seg.kind, c.u, 1))
     return
   }
   if (th.recap && (seg.kind === 'title' || seg.kind === 'photo')) {
