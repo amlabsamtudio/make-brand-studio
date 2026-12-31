@@ -5,7 +5,7 @@ import Wordmark from '../components/Wordmark.vue'
 import TemplateThumb from '../components/TemplateThumb.vue'
 import { THEMES } from '../studio/themes.js'
 import { TRACKS, trackSeconds } from '../studio/music.js'
-import { PLANS, TEMPLATE_GROUPS, TRIAL_DAYS, TRIAL_TEMPLATES } from '../product/config.js'
+import { PLANS, TEMPLATE_GROUPS, TRIAL_DAYS } from '../product/config.js'
 import { session } from '../product/session.js'
 
 const group = ref('all')
@@ -98,7 +98,6 @@ const faqs = [
             <TemplateThumb :theme="t.key" hover />
             <figcaption>
               <span>{{ t.label }}</span>
-              <span v-if="TRIAL_TEMPLATES.includes(t.key)" class="chip gold">In trial</span>
             </figcaption>
           </figure>
         </div>

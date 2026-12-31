@@ -7,13 +7,13 @@ const now = Date.parse('2026-12-26T10:00:00Z')
 const day = 864e5
 
 describe('entitlements', () => {
-  it('an active trial opens the trial templates only and allows export', () => {
+  it('an active trial opens every template and allows export', () => {
     const e = entitlementsOf({ plan: 'trial', trial_ends_at: new Date(now + 3.2 * day).toISOString() }, now)
     expect(e.trialActive).toBe(true)
     expect(e.daysLeft).toBe(4)
     expect(e.canExport).toBe(true)
     expect(e.canUse('diwali')).toBe(true)
-    expect(e.canUse('sports')).toBe(false)
+    expect(e.canUse('sports')).toBe(true)
   })
   it('the last hours of a trial still count as one day', () => {
     expect(entitlementsOf({ plan: 'trial', trial_ends_at: new Date(now + 3600e3).toISOString() }, now).daysLeft).toBe(1)

@@ -1,11 +1,13 @@
+import { THEMES } from '../studio/themes.js'
+
 // Product settings in one place. Change these, not the views.
 
-// Length of the free trial. The database sets the real end date (supabase/schema.sql, 3 days):
+// Length of the free trial. The database sets the real end date (supabase/schema.sql, 1 day):
 // keep the two in step.
-export const TRIAL_DAYS = 3
+export const TRIAL_DAYS = 1
 
-// Templates a school can use during the trial. Everything else needs the Pro plan.
-export const TRIAL_TEMPLATES = ['daily', 'diwali', 'pongal', 'christmas', 'newyear']
+// The trial opens every template.
+export const TRIAL_TEMPLATES = THEMES.map((t) => t.key)
 
 // Template groups for the library filters.
 export const TEMPLATE_GROUPS = [
@@ -23,8 +25,8 @@ export const PLANS = [
     key: 'trial',
     name: 'Free trial',
     price: 'Free',
-    period: `for ${TRIAL_DAYS} days`,
-    points: [`${TRIAL_TEMPLATES.length} templates, including Diwali and Pongal`, 'Reels, Shorts, feed posts and carousels', 'Your logo, colours, music and decorations', 'Your own backgrounds and design sharing'],
+    period: `for ${TRIAL_DAYS} day`,
+    points: ['Every template', 'Reels, Shorts, feed posts and carousels', 'Your logo, colours, music and decorations', 'Your own backgrounds and design sharing'],
   },
   {
     key: 'pro',

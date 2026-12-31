@@ -104,7 +104,7 @@ function dismiss() {
           <span class="tile-name">{{ t.label }}</span>
         </button>
       </div>
-      <p v-if="!entitlements.pro" class="small muted lib-note">Your trial includes {{ TRIAL_TEMPLATES.map((k) => themeOf(k).short).join(', ') }}. <RouterLink to="/app/plans" class="link">Unlock all {{ THEMES.length }}</RouterLink></p>
+      <p v-if="!entitlements.pro" class="small muted lib-note">Your trial includes every template. <RouterLink to="/app/plans" class="link">See plans</RouterLink></p>
     </section>
   </main>
 </template>

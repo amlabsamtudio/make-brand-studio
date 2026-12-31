@@ -23,7 +23,7 @@ watch(() => props.mode, () => {
 
 const copy = computed(() => ({
   login: { title: 'Welcome back', sub: 'Log in to your workspace.', cta: 'Log in' },
-  register: { title: 'Start your free trial', sub: `${TRIAL_DAYS} days, five templates, every export format. No card needed.`, cta: 'Create account' },
+  register: { title: 'Start your free trial', sub: `${TRIAL_DAYS} day, every template, every export format. No card needed.`, cta: 'Create account' },
   forgot: { title: 'Reset your password', sub: 'Enter the email you signed up with and we will send you a link.', cta: 'Send reset link' },
   reset: { title: 'Choose a new password', sub: 'At least 8 characters.', cta: 'Save password' },
 })[props.mode])

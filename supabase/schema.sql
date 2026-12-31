@@ -6,12 +6,12 @@ create table if not exists public.workspaces (
   owner         uuid not null unique references auth.users(id) on delete cascade,
   name          text not null default 'My school' check (char_length(name) between 1 and 120),
   plan          text not null default 'trial' check (plan in ('trial', 'pro', 'expired')),
-  trial_ends_at timestamptz not null default (now() + interval '3 days'),
+  trial_ends_at timestamptz not null default (now() + interval '1 day'),
   created_at    timestamptz not null default now()
 );
 
 -- Also update the default on a table that already exists.
-alter table public.workspaces alter column trial_ends_at set default (now() + interval '3 days');
+alter table public.workspaces alter column trial_ends_at set default (now() + interval '1 day');
 
 alter table public.workspaces enable row level security;
 
@@ -28,7 +28,7 @@ drop policy if exists "create own trial" on public.workspaces;
 create policy "create own trial" on public.workspaces
   for insert with check (
     auth.uid() = owner and plan = 'trial'
-    and trial_ends_at <= now() + interval '3 days 1 minute'
+    and trial_ends_at <= now() + interval '1 day 1 minute'
   );
 
 -- Users may change the name only. Plan and trial date are changed by you, in the dashboard.
